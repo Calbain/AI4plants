@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#19372d" />
+    <meta
+      name="description"
+      content="在桌面养一只会讲植物故事的像素小伙伴。猜一个问题，收下一条线索，去看看身边的草木。"
+    />
+    <title>草木之间 · 本草心社</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/pet-192.png" />
+    <link rel="apple-touch-icon" href="./assets/pet-192.png" />
+    <link rel="stylesheet" href="./garden.css" />
+    <script defer src="./js/plants.js"></script>
+    <script defer src="./js/garden.js"></script>
+    <script defer src="./js/art.js"></script>
+    <script defer src="./js/scene.js"></script>
+    <script defer src="./js/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="36" height="36" viewBox="0 0 18 18" aria-hidden="true">
+            <path
+              fill="#244735"
+              d="M1 4h5v1h2v2h1v3H8v2H5v-1H3V9H2V7H1zm8 4V5h2V3h3V2h3v5h-1v2h-2v1h-3v5H9v-4H7V9z"
+            />
+            <path fill="#84ae48" d="M2 5h4v1h1v1h1v2H6V8H4v1H3V7H2zm9 0h2V4h3v3h-1V6h-2v1h-2z" />
+            <path fill="#d57832" d="M4 14h11v2h-2v1H6v-1H4z" />
+          </svg>
+          <h1>草木之间</h1>
+          <span>本草心社</span>
+        </div>
+        <nav>
+          <button id="book">
+            <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 3v18m3-13h4" /></svg>图鉴<span
+              id="total"
+            ></span>
+          </button>
+          <button id="open-mini" class="primary">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M11 12h8v5h-8z" /></svg
+            >桌面陪伴
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="valley" aria-label="桌宠的山谷">
+        <canvas id="back" width="480" height="176" aria-hidden="true"></canvas>
+        <div id="drift" aria-hidden="true"></div>
+        <div class="wrap overlay">
+          <button id="time" title="切换时段"></button>
+          <button id="quiet" aria-pressed="false">打个盹</button>
+        </div>
+        <div id="actor">
+          <button id="speech" aria-live="polite" title="聊聊这个话题"></button>
+          <button id="touch" aria-label="摸摸桌宠"><canvas id="face" width="32" height="32"></canvas></button>
+          <div id="reactions" aria-hidden="true"></div>
+        </div>
+        <div class="ground">
+          <div class="wrap">
+            <div id="profile"><span id="name"></span><em lang="la" id="latin"></em></div>
+            <div id="companions" aria-label="切换小伙伴"></div>
+            <div id="bond"><span id="stage"></span><span id="leaves"></span></div>
+          </div>
+        </div>
+      </section>
+      <div id="mini-bar" aria-label="迷你桌宠">
+        <button id="move" aria-label="拖动窗口">⠿</button><button id="change">换一只</button
+        ><button id="expand">聊一聊</button><button id="rest">打盹</button
+        ><button id="exit" aria-label="关闭小窗">×</button>
+      </div>
+      <div class="wrap spread">
+        <section class="story" id="story" aria-labelledby="question">
+          <div class="section-top">
+            <p class="kicker" id="label"></p>
+            <button id="next">换个话题 <span aria-hidden="true">↻</span></button>
+          </div>
+          <h2 id="question"></h2>
+          <div id="choices"></div>
+          <div id="answer" hidden aria-live="polite">
+            <strong id="feedback"></strong>
+            <p id="explain"></p>
+            <div class="hint">
+              <b>下次遇到它</b>
+              <p id="look"></p>
+            </div>
+            <div class="links"><button id="source">查出处</button><button id="note">记下发现</button></div>
+          </div>
+        </section>
+        <aside>
+          <div class="section-top">
+            <h2>问问小草木</h2>
+            <button id="notes">观察簿</button>
+          </div>
+          <form id="form">
+            <input
+              id="ask"
+              type="search"
+              autocomplete="off"
+              required
+              maxlength="120"
+              aria-label="植物问题"
+            /><button class="primary">提问</button>
+          </form>
+          <div id="suggest"></div>
+          <div id="reply" aria-live="polite" hidden></div>
+          <p id="local">在本地查找科普卡，问题留在你的设备上。</p>
+        </aside>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span id="days"></span><span id="status" role="status"></span><button id="about">关于草木之间</button>
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="section-top">
+        <h2 id="dialog-title"></h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <noscript>需要开启 JavaScript，才能唤醒小草木。</noscript>
+  </body>
+</html>

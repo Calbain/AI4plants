@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "草木之间 · 本草心社",
+  "short_name": "草木之间",
+  "description": "柿子、银杏和鸡爪槭的像素桌宠、观察簿与本草问答",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#213426",
+  "background_color": "#edf0e2",
+  "icons": [
+    {"src": "./assets/pet-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/pet-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/pet-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

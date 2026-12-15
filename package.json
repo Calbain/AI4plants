@@ -1,0 +1,14 @@
+{
+  "name": "bencaoxin-pet",
+  "version": "0.1.0",
+  "description": "草木之间 · A pixel companion for everyday botany",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "build:html": "node scripts/standalone.cjs",
+    "build:mac": "bash macos/build.sh"
+  }
+}
