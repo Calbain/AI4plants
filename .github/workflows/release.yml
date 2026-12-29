@@ -1,0 +1,61 @@
+name: Publish macOS release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test source
+        run: npm test
+      - name: Package Apple silicon and Intel apps
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          for cpu in arm64 x86_64; do
+            app="$(mktemp -d)/草木之间.app"
+            binary="$app/Contents/MacOS/Grove"
+            resources="$app/Contents/Resources"
+            mkdir -p "$(dirname "$binary")" "$resources"
+            cp macos/Info.plist "$app/Contents/"
+            cp LICENSE NOTICE.md "$resources/"
+            cp -R docs "$resources/"
+            sips -s format icns docs/assets/pet-512.png --out "$resources/Grove.icns"
+            swiftc -parse-as-library -O -target "$cpu-apple-macos13.0" macos/Grove.swift -o "$binary"
+            codesign --force --sign - "$app"
+            codesign --verify --deep --strict "$app"
+            test "$(lipo -archs "$binary")" = "$cpu"
+            ditto -c -k --norsrc --keepParent "$app" "build/caomu-mac-$cpu.zip"
+            unzip -tq "build/caomu-mac-$cpu.zip"
+          done
+      - name: Publish release with both ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(node -p 'require("./package.json").version')"
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' macos/Info.plist)" = "$version"
+          cat > build/release-notes.md <<'EOF'
+          ## 网页版
+
+          [在浏览器打开草木之间](https://calbain.github.io/AI4plants/)，无需安装或注册。
+
+          ## macOS 桌面版
+
+          需要 macOS 13 或更新版本。请在本页 Assets 下载对应 ZIP。
+
+          - Apple 芯片（M 系列）：`caomu-mac-arm64.zip`
+          - Intel 芯片：`caomu-mac-x86_64.zip`
+
+          解压后把「草木之间.app」拖到「应用程序」并打开。安装包使用临时签名，未经 Apple 公证，macOS 可能拦截首次打开。遇到拦截时可以先使用网页版。
+          EOF
+          gh release create "v$version" build/caomu-mac-arm64.zip build/caomu-mac-x86_64.zip             --target "$GITHUB_SHA" --title "草木之间 v$version" --notes-file build/release-notes.md
