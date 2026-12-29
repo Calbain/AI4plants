@@ -1,5 +1,18 @@
 # 草木之间 · Bencaoxin Pet
 
+## 快速开始
+
+- [打开网页版](https://calbain.github.io/AI4plants/)，无需安装或注册。
+- [下载 Apple 芯片 Mac 版（M 系列）](https://github.com/Calbain/AI4plants/releases/download/v0.1.0/caomu-mac-arm64.zip)
+- [下载 Intel 芯片 Mac 版](https://github.com/Calbain/AI4plants/releases/download/v0.1.0/caomu-mac-x86_64.zip)
+
+**Mac 安装步骤**（需要 macOS 13 或更新版本）
+
+1. 下载与 Mac 芯片匹配的 ZIP 并解压。
+2. 将「草木之间.app」拖到「应用程序」，然后打开。
+
+安装包未经 Apple 公证。如果 macOS 拦截首次打开，可以使用网页版。
+
 一只住在桌角的像素植物。摸摸它，听一句植物的秘密。下次散步时，看看你能不能在一片真叶子上找到它说的线索。
 
 ![黄昏的山谷里，银杏、柿子和鸡爪槭站在一起](guide/valley.png)
